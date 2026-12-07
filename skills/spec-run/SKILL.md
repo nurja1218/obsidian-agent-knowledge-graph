@@ -49,7 +49,7 @@ argument-hint: "명세서 경로 (생략 시 가장 최근 명세서 자동 탐�
 ## Step 2: Phase별 실행
 
 **🧰 도구 연동 (구현 중, MoAI 이식):**
-- 위험/계약 지점(publishAll·DDB↔PG converter·ChatRoomStore·fan-in≥3·fire-and-forget)에 `@MX` 부착 — `npx tsx ~/.claude/tools/mx/cli.ts` 로 규약 참조, 애매하면 `mx` attach 로 P1/P2 후보 자동 제안. (워커 프롬프트에 "위험 지점은 @MX 로 표기" 지시)
+- 위험/계약 지점(전 리전 발행·캐시↔원본 DB 변환·여러 곳이 의존하는 저장소 계층·fan-in≥3·fire-and-forget)에 `@MX` 부착 — `npx tsx ~/.claude/tools/mx/cli.ts` 로 규약 참조, 애매하면 `mx` attach 로 P1/P2 후보 자동 제안. (워커 프롬프트에 "위험 지점은 @MX 로 표기" 지시)
 - 빌드/테스트 출력이 크면 `npx tsx ~/.claude/tools/verify/cli.ts run "<cmd>" --root <repo>` 로 다이어트(exit+tail 50만 컨텍스트, 전체는 스냅샷).
 
 ### Phase 결과 보고 4항목 (모든 Phase 공통, 필수)
